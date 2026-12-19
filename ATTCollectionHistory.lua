@@ -750,7 +750,12 @@ end)
 -- Workaround for collecting heirlooms, since we cannot rely on the OnThingsCollected event for those
 function event:HEIRLOOMS_UPDATED(itemID, updateReason, hideUntilLearned)
 	if itemID then
-		local name, itemLink = GetItemInfo(itemID)
+		local name, itemLink
+		if C_Item and C_Item.GetItemInfo then
+			name, itemLink = C_Item.GetItemInfo(itemID)
+		elseif GetItemInfo then
+			name, itemLink = GetItemInfo(itemID)
+		end
 		local entry = {
 			text = itemLink or name or ("Heirloom " .. itemID),
 			collectedAt = date("%Y-%m-%d %H:%M:%S"),
